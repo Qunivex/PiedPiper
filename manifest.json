@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "PiedPiper",
+  "version": "1.0.0",
+  "description": "A friendly on-page guide. It shows you how to do things yourself — it never clicks, types, or fills anything for you.",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["mainWorldHook.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": false
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["sensitive.js", "vendor/dom-accessibility-api.js", "character.js", "pageReader.js", "content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "options_page": "options.html",
+  "action": {
+    "default_title": "PiedPiper — settings (click to open)"
+  }
+}

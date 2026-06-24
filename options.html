@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PiedPiper — Settings</title>
+    <style>
+      :root { --pp: #6c5ce7; --pp-dark: #5b4bd6; --ink: #1f1640; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; background: #f6f5fc; color: var(--ink);
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        display: flex; justify-content: center; padding: 28px 16px 60px;
+      }
+      .card {
+        width: 100%; max-width: 560px; background: #fff; border-radius: 18px;
+        box-shadow: 0 12px 40px rgba(31,22,64,.14); overflow: hidden;
+        border: 1px solid rgba(108,92,231,.16);
+      }
+      header {
+        background: linear-gradient(135deg, var(--pp), #8a7bf0); color: #fff;
+        padding: 20px 24px;
+      }
+      header h1 { margin: 0 0 4px; font-size: 20px; }
+      header p { margin: 0; opacity: .92; font-size: 13px; }
+      .body { padding: 22px 24px; }
+      .toggle-row {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        background: #f3f1fe; border: 1px solid rgba(108,92,231,.16); border-radius: 12px;
+        padding: 12px 14px; margin-bottom: 20px;
+      }
+      .toggle-row .label { font-weight: 600; font-size: 14px; }
+      .toggle-row .hint { font-size: 12px; color: #6b6391; margin-top: 2px; }
+      label.field { display: block; margin-bottom: 14px; }
+      label.field .name { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 5px; color: #3a3060; }
+      input[type="text"], input[type="password"] {
+        width: 100%; padding: 10px 12px; font-size: 14px; color: var(--ink);
+        border: 1px solid rgba(108,92,231,.32); border-radius: 10px; outline: none; background: #fff;
+      }
+      input:focus { border-color: var(--pp); box-shadow: 0 0 0 3px rgba(108,92,231,.16); }
+      .key-row { display: flex; gap: 8px; }
+      .key-row input { flex: 1; }
+      .btn {
+        border: 0; border-radius: 10px; cursor: pointer; padding: 10px 16px;
+        font-size: 14px; font-weight: 700;
+      }
+      .btn.ghost { background: #eceafc; color: var(--pp-dark); }
+      .btn.ghost:hover { background: #e0ddfa; }
+      .btn.primary { background: var(--pp); color: #fff; }
+      .btn.primary:hover { background: var(--pp-dark); }
+      .actions { display: flex; gap: 10px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+      #status { font-size: 13px; margin-left: 2px; min-height: 18px; }
+      #status.ok { color: #1c8c4a; }
+      #status.err { color: #c0392b; }
+      #status.info { color: #6b6391; }
+      .switch { position: relative; width: 46px; height: 26px; flex: 0 0 46px; }
+      .switch input { opacity: 0; width: 0; height: 0; }
+      .slider {
+        position: absolute; inset: 0; background: #cfc9ec; border-radius: 26px;
+        transition: .2s; cursor: pointer;
+      }
+      .slider::before {
+        content: ""; position: absolute; height: 20px; width: 20px; left: 3px; top: 3px;
+        background: #fff; border-radius: 50%; transition: .2s;
+      }
+      .switch input:checked + .slider { background: var(--pp); }
+      .switch input:checked + .slider::before { transform: translateX(20px); }
+      .note {
+        margin-top: 22px; font-size: 12.5px; color: #6b6391; line-height: 1.55;
+        background: #f7f6fd; border: 1px dashed rgba(108,92,231,.3); border-radius: 12px; padding: 12px 14px;
+      }
+      .note a { color: var(--pp-dark); }
+      code { background: #ece9fb; padding: 1px 5px; border-radius: 5px; font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <header>
+        <h1>🧭 PiedPiper</h1>
+        <p>Your friendly on-page guide. It only explains and points — it never clicks or types for you.</p>
+      </header>
+      <div class="body">
+        <div class="toggle-row">
+          <div>
+            <div class="label">PiedPiper is <span id="onoff">on</span></div>
+            <div class="hint">Global on/off across every website.</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="enabled" /><span class="slider"></span></label>
+        </div>
+
+        <label class="field">
+          <span class="name">Backend URL</span>
+          <input type="text" id="backendURL" placeholder="http://localhost:8000" />
+        </label>
+
+        <label class="field">
+          <span class="name">Access token <span style="opacity:.6">(optional — only if the backend sets PP_TOKEN)</span></span>
+          <div class="key-row">
+            <input type="password" id="token" placeholder="(none)" autocomplete="off" />
+            <button class="btn ghost" id="toggleKey" type="button">Show</button>
+          </div>
+        </label>
+
+        <div class="actions">
+          <button class="btn primary" id="save" type="button">Save</button>
+          <button class="btn ghost" id="test" type="button">Test connection</button>
+          <span id="status" class="info"></span>
+        </div>
+
+        <div class="note">
+          <strong>PiedPiper uses a local Python backend.</strong> Start it with
+          <code>python backend/server.py</code>, then make sure the Backend URL above points at it
+          (default <code>http://localhost:8000</code>) and click <strong>Test connection</strong>.
+          <br /><br />
+          Your provider key lives in <code>backend/.env</code> (<code>PP_API_KEY</code>) — <em>not</em> in the
+          browser. Get a free Groq key at
+          <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a>.
+          Swap providers by editing <code>backend/.env</code> (Base URL + model) — no extension changes.
+          PiedPiper never reads password/card fields and sends nothing on login pages.
+        </div>
+      </div>
+    </div>
+
+    <script src="options.js"></script>
+  </body>
+</html>
