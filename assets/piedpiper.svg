@@ -1,0 +1,40 @@
+<!-- PiedPiper character (idle pose) — a copy of the original art rendered by
+     character.js. Replace this and the SVG string in character.js with real art
+     (sprite sheet / Lottie) later — only mount()/setState() are part of the contract. -->
+<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" width="120" height="140" aria-label="PiedPiper">
+  <ellipse cx="60" cy="134" rx="24" ry="5" fill="rgba(0,0,0,0.18)"/>
+
+  <rect x="48" y="104" width="9" height="22" rx="4" fill="#ffd166"/>
+  <rect x="63" y="104" width="9" height="22" rx="4" fill="#6c5ce7"/>
+
+  <rect x="20" y="60" width="9" height="32" rx="4.5" fill="#ffd166"/>
+  <rect x="91" y="60" width="9" height="32" rx="4.5" fill="#6c5ce7"/>
+
+  <!-- motley ("pied") tunic -->
+  <path d="M60 55 L42 56 Q30 58 30 78 L31 100 Q32 111 44 111 L60 111 Z" fill="#6c5ce7"/>
+  <path d="M60 55 L78 56 Q90 58 90 78 L89 100 Q88 111 76 111 L60 111 Z" fill="#ffd166"/>
+  <rect x="31" y="92" width="58" height="7" rx="3" fill="#4a3f8f"/>
+  <circle cx="60" cy="95.5" r="3" fill="#ffe9a8"/>
+
+  <!-- pipe / flute -->
+  <rect x="40" y="82" width="44" height="7" rx="3.5" fill="#b5793b"/>
+  <rect x="36" y="80.5" width="6" height="10" rx="2" fill="#b5793b"/>
+  <circle cx="52" cy="85.5" r="1.3" fill="#3a2a17"/>
+  <circle cx="60" cy="85.5" r="1.3" fill="#3a2a17"/>
+  <circle cx="68" cy="85.5" r="1.3" fill="#3a2a17"/>
+
+  <!-- head -->
+  <circle cx="60" cy="44" r="19" fill="#f7c9a3"/>
+  <circle cx="52" cy="44" r="5.5" fill="#ffffff"/>
+  <circle cx="68" cy="44" r="5.5" fill="#ffffff"/>
+  <circle cx="53" cy="45" r="2.4" fill="#2d2350"/>
+  <circle cx="69" cy="45" r="2.4" fill="#2d2350"/>
+  <path d="M53 53 Q60 59 67 53" stroke="#2d2350" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <circle cx="45" cy="52" r="3.5" fill="#ff7aa2" opacity="0.5"/>
+  <circle cx="75" cy="52" r="3.5" fill="#ff7aa2" opacity="0.5"/>
+
+  <!-- pointed cap + feather -->
+  <path d="M39 28 Q50 4 74 5 Q86 6 83 14 L60 27 Z" fill="#6c5ce7"/>
+  <ellipse cx="60" cy="27" rx="23" ry="6" fill="#4a3f8f"/>
+  <path d="M77 11 Q90 6 99 3 Q90 9 85 16 Q81 12 77 11 Z" fill="#ff5d8f"/>
+</svg>
